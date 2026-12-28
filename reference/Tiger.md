@@ -6,7 +6,7 @@ The model for the Tiger Problem was introduced by Cassandra et al.
 ## Format
 
 An object of class
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 
 ## Details
 
@@ -43,9 +43,9 @@ Intelligence, pp. 1023-1028.
 ## See also
 
 Other POMDP_examples:
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`POMDP_example_files`](http://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
-[`RussianTiger`](http://michael.hahsler.net/pomdp/reference/RussianTiger.md)
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`POMDP_example_files`](https://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
+[`RussianTiger`](https://michael.hahsler.net/pomdp/reference/RussianTiger.md)
 
 ## Examples
 

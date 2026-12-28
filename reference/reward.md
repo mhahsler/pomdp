@@ -18,13 +18,13 @@ reward_node_action(x, belief = NULL, epoch = 1, ...)
 
 - x:
 
-  a solved [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+  a solved [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md)
   object.
 
 - belief:
 
   specification of the current belief state (see argument start in
-  [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md) for
+  [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md) for
   details). By default the belief state defined in the model as start is
   used. Multiple belief states can be specified as rows in a matrix.
 
@@ -63,22 +63,22 @@ matrix is specified.
 
 The reward is typically calculated using the value function (alpha
 vectors) of the solution. If these are not available, then
-[`simulate_POMDP()`](http://michael.hahsler.net/pomdp/reference/simulate_POMDP.md)
+[`simulate_POMDP()`](https://michael.hahsler.net/pomdp/reference/simulate_POMDP.md)
 is used instead with a warning.
 
 ## See also
 
 Other policy:
-[`estimate_belief_for_nodes()`](http://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
-[`optimal_action()`](http://michael.hahsler.net/pomdp/reference/optimal_action.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md),
-[`policy_graph()`](http://michael.hahsler.net/pomdp/reference/policy_graph.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`estimate_belief_for_nodes()`](https://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
+[`optimal_action()`](https://michael.hahsler.net/pomdp/reference/optimal_action.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md),
+[`policy_graph()`](https://michael.hahsler.net/pomdp/reference/policy_graph.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Author
 

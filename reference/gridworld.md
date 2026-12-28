@@ -35,6 +35,18 @@ gridworld_rc2s(rc)
 
 gridworld_matrix(model, epoch = 1L, what = "states")
 
+gridworld_plot(
+  model,
+  states = FALSE,
+  labels = TRUE,
+  main = NULL,
+  col = c("white", "gray70"),
+  cex = 1,
+  offset = 0.5,
+  lines = TRUE,
+  ...
+)
+
 gridworld_plot_policy(
   model,
   epoch = 1L,
@@ -43,6 +55,7 @@ gridworld_plot_policy(
   labels = TRUE,
   absorbing_state_action = FALSE,
   main = NULL,
+  zlim = NULL,
   cex = 1,
   offset = 0.5,
   lines = TRUE,
@@ -136,7 +149,8 @@ gridworld_animate(x, method, n, zlim = NULL, ...)
 
 - model, x:
 
-  a solved gridworld MDP.
+  a gridworld MDP. Functions that show values or actions need a solved
+  model.
 
 - epoch:
 
@@ -147,23 +161,18 @@ gridworld_animate(x, method, n, zlim = NULL, ...)
   What should be returned in the matrix. Options are: `"states"`,
   `"labels"`, `"values"`, `"actions"`, `"absorbing"`, and `"reachable"`.
 
-- actions:
-
-  how to show actions. Options are: simple `"character"`, `"unicode"`
-  arrows (needs to be supported by the used font), `"label"` of the
-  action, and `"none"` to suppress showing the action.
-
 - states:
 
   logical; show state names.
 
-- absorbing_state_action:
-
-  logical; show the value and the action for absorbing states.
-
 - main:
 
   a main title for the plot. Defaults to the name of the problem.
+
+- col:
+
+  colors for reachable cells and for walls (unreachable states) in
+  `gridworld_plot()`.
 
 - cex:
 
@@ -182,6 +191,23 @@ gridworld_animate(x, method, n, zlim = NULL, ...)
 
   further arguments are passed on to
   [`igraph::plot.igraph()`](https://r.igraph.org/reference/plot.igraph.html).
+
+- actions:
+
+  how to show actions. Options are: simple `"character"`, `"unicode"`
+  arrows (needs to be supported by the used font), `"label"` of the
+  action, and `"none"` to suppress showing the action.
+
+- absorbing_state_action:
+
+  logical; show the value and the action for absorbing states.
+
+- zlim:
+
+  numeric vector of length two; limits of the color scale used to
+  visualize the state values. Values outside the limits are clamped to
+  the limits (instead of being drawn blank). Defaults to the range of
+  the values.
 
 - hide_unreachable_states:
 
@@ -207,15 +233,11 @@ gridworld_animate(x, method, n, zlim = NULL, ...)
 - method:
 
   an MDP solution method for
-  [`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md).
+  [`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md).
 
 - n:
 
   number of iterations to animate.
-
-- zlim:
-
-  limits for visualizing the state value.
 
 ## Details
 
@@ -239,30 +261,31 @@ goal and receives the reward. Note that this implies that the goal state
 itself becomes unreachable.
 
 `gridworld_animate()` applies algorithms from
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md)
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md)
 iteration by iteration and visualized the state utilities. This helps to
 understand how the algorithms work.
 
 ## See also
 
 Other gridworld:
-[`Cliff_walking`](http://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`Maze`](http://michael.hahsler.net/pomdp/reference/Maze.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
+[`Cliff_walking`](https://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`Maze`](https://michael.hahsler.net/pomdp/reference/Maze.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
 
-Other MDP: [`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`MDP_policy_functions`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+Other MDP:
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`MDP_policy_functions`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Examples
 
@@ -445,6 +468,10 @@ gridworld_matrix(DynaMaze, what = "labels")
 #> [4,] ""      ""   "X"  ""   ""   ""   ""   ""   ""    
 #> [5,] ""      ""   ""   ""   ""   "X"  ""   ""   ""    
 #> [6,] ""      ""   ""   ""   ""   ""   ""   ""   ""    
+
+# show the empty maze (walls are gray)
+gridworld_plot(DynaMaze)
+
 
 gridworld_plot_transition_graph(DynaMaze)
 

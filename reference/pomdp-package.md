@@ -10,19 +10,21 @@ Cassandra
 ## Key functions
 
 - Problem specification:
-  [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-  [MDP](http://michael.hahsler.net/pomdp/reference/MDP.md)
+  [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+  [MDP](https://michael.hahsler.net/pomdp/reference/MDP.md)
 
 - Solvers:
-  [`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-  [`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md),
-  [`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
+  [`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+  [`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md),
+  [`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
 
 ## See also
 
 Useful links:
 
 - <https://github.com/mhahsler/pomdp>
+
+- <https://michael.hahsler.net/pomdp/>
 
 - Report bugs at <https://github.com/mhahsler/pomdp/issues>
 

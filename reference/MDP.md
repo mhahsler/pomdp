@@ -69,7 +69,7 @@ is_solved_MDP(x, stop = FALSE)
 ## Value
 
 An object of class MDP containing the model specification.
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md)
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md)
 reads the object and adds a list element called `'solution'`.
 
 ## Details
@@ -77,40 +77,40 @@ reads the object and adds a list element called `'solution'`.
 Markov decision processes (MDPs) are discrete-time stochastic control
 processes with completely observable states. Here, we implement MDPs
 with a finite state space, similar to
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md) models, but
-without the observation model. The `'observations'` column in the reward
-specification is always missing.
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md) models,
+but without the observation model. The `'observations'` column in the
+reward specification is always missing.
 
-[`make_partially_observable()`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md)
+[`make_partially_observable()`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md)
 reformulates an MDP as a POMDP by adding an observation model with one
 observation per state that reveals the current state. This is achieved
 by adding identity observation probability matrices.
 
 More details on specifying the model components can be found in the
 documentation for
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 
 ## See also
 
 Other MDP:
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`MDP_policy_functions`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`MDP_policy_functions`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 Other MDP_examples:
-[`Cliff_walking`](http://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`Maze`](http://michael.hahsler.net/pomdp/reference/Maze.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
+[`Cliff_walking`](https://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`Maze`](https://michael.hahsler.net/pomdp/reference/Maze.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
 
 ## Author
 

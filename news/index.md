@@ -1,14 +1,22 @@
 # Changelog
 
-## pomdp 1.2.7.1 (unreleased)
+## pomdp 1.2.8 (12/28/2026)
 
-## pomdp 1.2.7 (09/22/1026)
+- src: Force symbols
+- New function
+  [`gridworld_plot()`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
+  shows an (unsolved) gridworld maze.
+- [`gridworld_plot_policy()`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
+  gained the argument `zlim`. State values outside `zlim` are now
+  clamped to the color scale instead of being drawn white.
+
+## pomdp 1.2.7 (09/22/2026)
 
 CRAN release: 2026-09-23
 
 ### Bugfixes
 
-- [`remove_unreachable_states()`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
+- [`remove_unreachable_states()`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
   now handles transition, observation, and reward specifications stored
   as data frames, normalized dense or sparse structures, distribution
   keywords, or functions. It also preserves observation names and
@@ -24,18 +32,19 @@ CRAN release: 2026-09-23
 
 ### Changes
 
-- [`transition_val()`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-  [`observation_val()`](http://michael.hahsler.net/pomdp/reference/accessors.md),
+- [`transition_val()`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+  [`observation_val()`](https://michael.hahsler.net/pomdp/reference/accessors.md),
   and
-  [`reward_val()`](http://michael.hahsler.net/pomdp/reference/accessors.md)
+  [`reward_val()`](https://michael.hahsler.net/pomdp/reference/accessors.md)
   are deprecated in favor of the corresponding matrix accessors with
   `drop = TRUE`.
 - Model constructors and public accessors now consistently validate
   state, action, observation, belief, episode, epoch, discount, and
   horizon arguments.
 - Matrix accessors gained `drop`, matching
-  [`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md) and
-  [`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md);
+  [`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md)
+  and
+  [`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md);
   `drop = FALSE` preserves matrix or list dimensions across model
   representations. Simulation result containers are now consistent
   between the R and C++ engines when optional results are not requested.
@@ -116,9 +125,9 @@ CRAN release: 2024-04-09
 - simulate_MDP() and simulate_POMDP() gained parameter
   return_trajectories.
 - New functions
-  [`absorbing_states()`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
+  [`absorbing_states()`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
   and
-  [`reachable_states()`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
+  [`reachable_states()`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md)
   for MDPs and POMDPs.
 - Support for gridworlds (see ? gridworld).
 - New datasets: Cliff_walking, Windy_gridworld, RussianTiger

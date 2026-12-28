@@ -1,4 +1,4 @@
-# Gridworlds in pomdp
+# Gridworlds MDPs in pomdp
 
 ``` r
 
@@ -10,15 +10,16 @@ library(pomdp)
 Gridworlds represent an easy to explore how Markov Decision Problems
 (MDPs), Partially Observable Decision Problems (POMDPs), and various
 approaches to solve these problems work. The R package **pomdp**
-(Hahsler and Cassandra 2025),(Hahsler 2025) provides a set of helper
-functions starting with the prefix `gridworld_` to make defining and
-experimenting with gridworlds easy.
+([Hahsler and Cassandra 2025](#ref-Hahsler2025)),([Hahsler
+2025](#ref-Hahsler2024)) provides a set of helper functions starting
+with the prefix `gridworld_` to make defining and experimenting with
+gridworlds easy.
 
 ## Defining a Gridworld
 
 Many gridworlds represent mazes with start and goal states that the
 agent needs to solve. Mazes can be easily defined. Here we create the
-Dyna Maze from Chapter 8 in (Sutton and Barto 2018).
+Dyna Maze from Chapter 8 in ([Sutton and Barto 2018](#ref-Sutton1998)).
 
 ``` r
 
@@ -51,10 +52,21 @@ Gridworlds are implemented with state names `"s(<row>,<col>)"`, where
 The actions are `"up"`, `"right"`, `"down"`, and `"left"`. Conversion
 between state labels and the position in the matrix (row and column
 index) can be done with
-[`gridworld_s2rc()`](http://michael.hahsler.net/pomdp/reference/gridworld.md)
+[`gridworld_s2rc()`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
 and
-[`gridworld_rc2s()`](http://michael.hahsler.net/pomdp/reference/gridworld.md),
+[`gridworld_rc2s()`](https://michael.hahsler.net/pomdp/reference/gridworld.md),
 respectively.
+
+The maze can be shown with
+[`gridworld_plot()`](https://michael.hahsler.net/pomdp/reference/gridworld.md).
+Walls are gray and the start and goal states are labeled.
+
+``` r
+
+gridworld_plot(x)
+```
+
+![](gridworlds_files/figure-html/plot-maze-1.png)
 
 The transition graph can be visualized. Note, the transition from the
 state below the goal state back to the start state shows that the maze
@@ -66,10 +78,10 @@ reward.
 gridworld_plot_transition_graph(x)
 ```
 
-![](gridworlds_files/figure-html/unnamed-chunk-3-.gif)
+![](gridworlds_files/figure-html/transition-graph-1.png)
 
 A more general way to create gridworlds is implemented in the function
-[`gridworld_init()`](http://michael.hahsler.net/pomdp/reference/gridworld.md)
+[`gridworld_init()`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
 which initializes a new gridworld creating a matrix of states with given
 dimensions. Unreachable states and absorbing states can be defined. The
 returned information can be used to build a custom gridworld MDP.
@@ -246,83 +258,17 @@ added is also available.
 gridworld_plot_policy(sol)
 ```
 
-![](gridworlds_files/figure-html/unnamed-chunk-8-.gif)
+![](gridworlds_files/figure-html/plot-policy-1.png)
 
 We see that value iteration found a clear path from the start state
 towards the goal state following increasing state values.
 
-## Experimenting with Solvers
+Animations that compare how different solvers find a solution are
+available in the [Comparing Solvers on a
+Gridworld](https://michael.hahsler.net/pomdp/articles/gridworld_solvers.html)
+article on the package website.
 
-It is interesting to look how different solvers find a solution. We can
-visualize how the policy and state values change after each iteration.
-For example, we can stop the algorithm after a given number of
-iterations and visualize the progress.
-
-``` r
-
-sol <- solve_MDP(x, method = "value_iteration", N = 5)
-#> Warning in MDP_value_iteration_inf_horizon(model, error, N_max, U = U, verbose
-#> = verbose): MDP solver did not converge after 5 iterations (delta =
-#> 0.81450625). Consider decreasing the 'discount' factor or increasing 'error' or
-#> 'N_max'.
-gridworld_plot_policy(sol, zlim = c(0, 2), sub = "Iteration 5")
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-9-.gif) The solver
-creates a warning indicating that the solution has not converged after
-only 5 iterations. In the visualization, we see that value iteration has
-expanded values from the goal state up to 5 squares away. To make this
-analysis easier, we can use
-[`gridworld_animate()`](http://michael.hahsler.net/pomdp/reference/gridworld.md)
-to draw a visualization after each iteration.
-
-``` r
-
-gridworld_animate(x, "value_iteration", n = 5, zlim = c(0, 2))
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-10-.gif) When `gifski` is
-installed, R Markdown combines the individual frames into an animation.
-Otherwise, the vignette displays the final frame as a static plot.
-
-``` r
-
-gridworld_animate(x, "value_iteration", n = 20, zlim = c(0, 2))
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-11-.gif)
-
-It is easy to see how value iteration propagates value from the goal to
-the start. In the following, we create animations for more solving
-methods.
-
-``` r
-
-gridworld_animate(x, "policy_iteration", n = 20, zlim = c(0, 2))
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-12-.gif)
-
-``` r
-
-gridworld_animate(x, "q_learning", n = 20, zlim = c(0, 2),  horizon = 100)
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-13-.gif)
-
-``` r
-
-gridworld_animate(x, "sarsa", n = 20, zlim = c(0, 2), horizon = 100)
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-14-.gif)
-
-``` r
-
-gridworld_animate(x, "expected_sarsa", n = 20, zlim = c(0, 2), horizon = 100, alpha = 1)
-```
-
-![](gridworlds_files/figure-html/unnamed-chunk-15-.gif)
+## References
 
 Hahsler, Michael. 2025. *Pomdp: Infrastructure for Partially Observable
 Markov Decision Processes (POMDP)*. <https://github.com/mhahsler/pomdp>.

@@ -20,7 +20,7 @@ estimate_belief_for_nodes(
 - x:
 
   object of class
-  [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+  [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md)
   containing a solved and converged POMDP problem.
 
 - method:
@@ -42,7 +42,7 @@ estimate_belief_for_nodes(
 - ...:
 
   parameters are passed on to
-  [`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md)
+  [`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md)
   or the code that follows trajectories.
 
 ## Value
@@ -70,7 +70,7 @@ single element.
     each node. This will return a central belief for the node.
     Additional parameters like `method` and the sample size `n` are
     passed on to
-    [`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md).
+    [`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md).
     If no belief point is generated for a segment, then a warning is
     produced. In this case, the number of sampled points can be
     increased.
@@ -88,16 +88,16 @@ single element.
 ## See also
 
 Other policy:
-[`optimal_action()`](http://michael.hahsler.net/pomdp/reference/optimal_action.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md),
-[`policy_graph()`](http://michael.hahsler.net/pomdp/reference/policy_graph.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reward()`](http://michael.hahsler.net/pomdp/reference/reward.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`optimal_action()`](https://michael.hahsler.net/pomdp/reference/optimal_action.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md),
+[`policy_graph()`](https://michael.hahsler.net/pomdp/reference/policy_graph.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reward()`](https://michael.hahsler.net/pomdp/reference/reward.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Examples
 
@@ -139,11 +139,16 @@ estimate_belief_for_nodes(sol, method = "trajectories", verbose = TRUE)
 #> Using method ‘trajectories’ 
 #> Using policy graph trajectories to find beliefs for nodes.
 #> 
-#> Found 1 of 5 
-#> Found 2 of 5 
-#> Found 3 of 5 
-#> Found 4 of 5 
-#> Found 5 of 5 
+#> 
+Found 1 of 5 
+#> 
+Found 2 of 5 
+#> 
+Found 3 of 5 
+#> 
+Found 4 of 5 
+#> 
+Found 5 of 5 
 #> [[1]]
 #>      tiger-left tiger-right
 #> [1,]  0.0302013   0.9697987

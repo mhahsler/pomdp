@@ -35,9 +35,9 @@ Issue 3, June 2009, Pages 119-125.
 ## See also
 
 Other POMDP_examples:
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`RussianTiger`](http://michael.hahsler.net/pomdp/reference/RussianTiger.md),
-[`Tiger`](http://michael.hahsler.net/pomdp/reference/Tiger.md)
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`RussianTiger`](https://michael.hahsler.net/pomdp/reference/RussianTiger.md),
+[`Tiger`](https://michael.hahsler.net/pomdp/reference/Tiger.md)
 
 ## Examples
 

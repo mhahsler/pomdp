@@ -128,7 +128,7 @@ Implemented functions are:
 - `random_MDP_policy()`, `manual_MDP_policy()`, and
   `greedy_MDP_policy()` generates different policies. These policies can
   be added to a problem using
-  [`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md).
+  [`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md).
 
 ## References
 
@@ -137,18 +137,19 @@ Introduction. Second edition. The MIT Press.
 
 ## See also
 
-Other MDP: [`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+Other MDP:
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Author
 

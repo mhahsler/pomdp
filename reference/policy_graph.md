@@ -23,7 +23,7 @@ policy_graph(
 - x:
 
   object of class
-  [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+  [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md)
   containing a solved and converged POMDP problem.
 
 - belief:
@@ -56,7 +56,7 @@ policy_graph(
 - ...:
 
   parameters are passed on to
-  [`estimate_belief_for_nodes()`](http://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md).
+  [`estimate_belief_for_nodes()`](https://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md).
 
 ## Value
 
@@ -75,7 +75,7 @@ represent the epochs.
 
 The parameters `show_belief`, `remove_unreachable_nodes`, and
 `simplify_observations` are used by
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md)
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md)
 (see there for details) to reduce clutter and make the visualization
 more readable. These options are disabled by default for
 `policy_graph()`.
@@ -83,16 +83,16 @@ more readable. These options are disabled by default for
 ## See also
 
 Other policy:
-[`estimate_belief_for_nodes()`](http://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
-[`optimal_action()`](http://michael.hahsler.net/pomdp/reference/optimal_action.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reward()`](http://michael.hahsler.net/pomdp/reference/reward.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`estimate_belief_for_nodes()`](https://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
+[`optimal_action()`](https://michael.hahsler.net/pomdp/reference/optimal_action.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reward()`](https://michael.hahsler.net/pomdp/reference/reward.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Examples
 
@@ -118,10 +118,10 @@ sol
 #>     ‘start’, ‘info’, ‘solution’
 
 policy_graph(sol)
-#> IGRAPH 01cd20a D--- 5 10 -- 
+#> IGRAPH 0bdcc50 D--- 5 10 -- 
 #> + attr: label (v/c), id (v/n), action (v/c), size (v/n), label (e/c),
 #> | observation (e/c), arrow.size (e/n)
-#> + edges from 01cd20a:
+#> + edges from 0bdcc50:
 #>  [1] 1->3 2->3 3->4 4->5 5->3 1->3 2->1 3->2 4->3 5->3
 
 ## visualization
@@ -132,10 +132,10 @@ plot_policy_graph(sol)
 sol <- solve_POMDP(model = Tiger, horizon = 4, method = "incprune")
 
 policy_graph(sol)
-#> IGRAPH 690fa54 DN-- 26 46 -- 
+#> IGRAPH e128583 DN-- 26 46 -- 
 #> + attr: layout (g/n), name (v/c), id (v/c), epoch (v/n), action (v/c),
 #> | size (v/n), label (e/c), observation (e/c), arrow.size (e/n)
-#> + edges from 690fa54 (vertex names):
+#> + edges from e128583 (vertex names):
 #>  [1] 1-1\nopen-left ->2-5\nlisten     1-2\nlisten    ->2-5\nlisten    
 #>  [3] 1-3\nlisten    ->2-5\nlisten     1-4\nlisten    ->2-6\nlisten    
 #>  [5] 1-5\nlisten    ->2-7\nlisten     1-6\nlisten    ->2-7\nlisten    

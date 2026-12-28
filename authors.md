@@ -13,13 +13,13 @@ Source:
 [`inst/CITATION`](https://github.com/mhahsler/pomdp/blob/master/inst/CITATION)
 
 Hahsler M (????). *pomdp: Infrastructure for Partially Observable Markov
-Decision Processes (POMDP)*. R package version 1.2.7.1,
+Decision Processes (POMDP)*. R package version 1.2.9,
 <https://github.com/mhahsler/pomdp>.
 
     @Manual{,
       title = {pomdp: Infrastructure for Partially Observable Markov Decision Processes (POMDP)},
       author = {Michael Hahsler},
-      note = {R package version 1.2.7.1},
+      note = {R package version 1.2.9},
       url = {https://github.com/mhahsler/pomdp},
     }
 

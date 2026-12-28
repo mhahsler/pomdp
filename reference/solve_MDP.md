@@ -126,7 +126,7 @@ Russell and Norvig, 2010):
 
   1.  approximate policy evaluation (estimate the value function for the
       current policy using `k_backups` and function
-      [`MDP_policy_evaluation()`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md)),
+      [`MDP_policy_evaluation()`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md)),
       and
 
   2.  policy improvement (calculate a greedy policy given the value
@@ -188,21 +188,22 @@ Introduction. Second edition. The MIT Press.
 ## See also
 
 Other solver:
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
 
-Other MDP: [`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`MDP_policy_functions`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+Other MDP:
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`MDP_policy_functions`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Author
 

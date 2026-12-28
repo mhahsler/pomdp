@@ -2,10 +2,12 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  articles/gridworld_solvers: gridworld_solvers.html
   gridworlds: gridworlds.html
   MDP: MDP.html
+  pomdp_maze: pomdp_maze.html
   pomdp: pomdp.html
-last_built: 2026-10-04T17:04Z
+last_built: 2026-12-28T20:29Z
 urls:
-  reference: http://michael.hahsler.net/pomdp/reference
-  article: http://michael.hahsler.net/pomdp/articles
+  reference: https://michael.hahsler.net/pomdp/reference
+  article: https://michael.hahsler.net/pomdp/articles

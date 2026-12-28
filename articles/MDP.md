@@ -18,17 +18,17 @@ A finite-state MDP is described by states \\S\\, actions \\A\\,
 transition probabilities \\T(s' \mid s,a)\\, rewards \\R(s,a,s')\\, and
 a discount factor \\\gamma\\. The package **pomdp** represents these
 components with an `MDP` object and solves the model with
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md).
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md).
 Both dynamic programming and temporal-difference control methods are
 available (Sutton and Barto 2018).
 
 The basic workflow is:
 
 1.  Define a model with
-    [`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md) or load
-    one of the included examples.
+    [`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md) or
+    load one of the included examples.
 2.  Find a policy with
-    [`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md).
+    [`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md).
 3.  Inspect, visualize, evaluate, or simulate the policy.
 
 ## An Example MDP
@@ -72,9 +72,9 @@ Maze$start
 ```
 
 Use
-[`transition_matrix()`](http://michael.hahsler.net/pomdp/reference/accessors.md)
+[`transition_matrix()`](https://michael.hahsler.net/pomdp/reference/accessors.md)
 and
-[`reward_matrix()`](http://michael.hahsler.net/pomdp/reference/accessors.md)
+[`reward_matrix()`](https://michael.hahsler.net/pomdp/reference/accessors.md)
 to inspect normalized model components. For example, the following
 matrix contains the transition probabilities for moving up.
 
@@ -108,19 +108,19 @@ transition_matrix(Maze, action = "up")
 ```
 
 Models can be created directly with
-[`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md). Transition
-probabilities can be specified as matrices, data frames built with
-[`T_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md), or
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md).
+Transition probabilities can be specified as matrices, data frames built
+with [`T_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md), or
 functions. Rewards can similarly be specified as matrices, data frames
 built with
-[`R_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md), or
+[`R_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md), or
 functions. See
-[`?MDP`](http://michael.hahsler.net/pomdp/reference/MDP.md) for complete
-examples and the supported shortcuts.
+[`?MDP`](https://michael.hahsler.net/pomdp/reference/MDP.md) for
+complete examples and the supported shortcuts.
 
 ## Solving an Infinite-Horizon MDP
 
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md)
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md)
 provides two model-based dynamic programming methods and three
 model-free temporal-difference methods:
 
@@ -174,7 +174,7 @@ maze_solved$solution[c("method", "converged", "delta", "iterations")]
 #> [1] 13
 ```
 
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md)
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md)
 extracts the solution as one row per state. The column `U` is the
 expected discounted return from that state, and `action` is the action
 selected by the policy.
@@ -437,7 +437,7 @@ policies can vary between runs and generally require parameter tuning.
 
 ## Evaluating and Simulating a Policy
 
-[`MDP_policy_evaluation()`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md)
+[`MDP_policy_evaluation()`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md)
 applies Bellman backups to estimate the value of a given policy. This is
 useful for comparing an optimal policy with a manually specified or
 random policy.
@@ -459,7 +459,7 @@ rbind(
 #> optimal  0.700274  0.6510268      0      0  0.4271197
 ```
 
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md)
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md)
 follows a solved policy through the environment. It reports the average
 discounted reward and visitation counts, and can optionally return
 complete trajectories.
@@ -493,9 +493,9 @@ diagnosing states or actions that occur frequently.
 
 The `Maze`, `Cliff_walking`, `Windy_gridworld`, and `DynaMaze` data sets
 provide additional MDP examples. See
-[`vignette("gridworlds", package = "pomdp")`](http://michael.hahsler.net/pomdp/articles/gridworlds.md)
+[`vignette("gridworlds", package = "pomdp")`](https://michael.hahsler.net/pomdp/articles/gridworlds.md)
 for tools that build and visualize gridworld MDPs, and
-[`?solve_MDP`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md)
+[`?solve_MDP`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md)
 for all solver parameters.
 
 Sutton, Richard S., and Andrew G. Barto. 2018. *Reinforcement Learning:

@@ -6,7 +6,7 @@ Intelligence: A Modern Approach" (AIMA).
 ## Format
 
 An object of class
-[MDP](http://michael.hahsler.net/pomdp/reference/MDP.md).
+[MDP](https://michael.hahsler.net/pomdp/reference/MDP.md).
 
 ## Details
 
@@ -46,16 +46,16 @@ approach. 4rd ed.
 ## See also
 
 Other MDP_examples:
-[`Cliff_walking`](http://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
+[`Cliff_walking`](https://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
 
 Other gridworld:
-[`Cliff_walking`](http://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md)
+[`Cliff_walking`](https://michael.hahsler.net/pomdp/reference/Cliff_walking.md),
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
 
 ## Examples
 

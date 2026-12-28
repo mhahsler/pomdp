@@ -15,7 +15,7 @@ read_POMDP(file, parse = TRUE, normalize = FALSE, verbose = FALSE)
 - x:
 
   an object of class
-  [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+  [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 
 - file:
 
@@ -40,7 +40,7 @@ read_POMDP(file, parse = TRUE, normalize = FALSE, verbose = FALSE)
 - normalize:
 
   logical; should the description be normalized for faster access (see
-  [`normalize_POMDP()`](http://michael.hahsler.net/pomdp/reference/accessors.md))?
+  [`normalize_POMDP()`](https://michael.hahsler.net/pomdp/reference/accessors.md))?
 
 - verbose:
 
@@ -50,11 +50,11 @@ read_POMDP(file, parse = TRUE, normalize = FALSE, verbose = FALSE)
 ## Value
 
 `read_POMDP()` returns a
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md) object.
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md) object.
 
 ## Details
 
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md) objects
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md) objects
 read from a POMDP file have an extra element called `problem` which
 contains the original POMDP specification. **The original specification
 is directly used by external solvers.** In addition, the file is parsed
@@ -77,22 +77,22 @@ POMDP solver website: https://www.pomdp.org
 ## See also
 
 Other POMDP:
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
-[`simulate_POMDP()`](http://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`update_belief()`](http://michael.hahsler.net/pomdp/reference/update_belief.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
+[`simulate_POMDP()`](https://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`update_belief()`](https://michael.hahsler.net/pomdp/reference/update_belief.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Author
 
@@ -106,7 +106,7 @@ data(Tiger)
 ## show the POMDP file that would be written.
 write_POMDP(Tiger, file = stdout())
 #> # POMDP File: Tiger Problem
-#> # Produced with R package pomdp (created: Sun Oct  4 17:05:42 2026)
+#> # Produced with R package pomdp (created: Mon Dec 28 20:29:57 2026)
 #> 
 #> discount: 0.75
 #> values: reward

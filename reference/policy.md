@@ -12,8 +12,8 @@ policy(x, drop = TRUE)
 
 - x:
 
-  A solved [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md)
-  or [MDP](http://michael.hahsler.net/pomdp/reference/MDP.md) object.
+  A solved [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md)
+  or [MDP](https://michael.hahsler.net/pomdp/reference/MDP.md) object.
 
 - drop:
 
@@ -48,16 +48,16 @@ For an MDP, the policy is a data.frame with columns for:
 ## See also
 
 Other policy:
-[`estimate_belief_for_nodes()`](http://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
-[`optimal_action()`](http://michael.hahsler.net/pomdp/reference/optimal_action.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
-[`policy_graph()`](http://michael.hahsler.net/pomdp/reference/policy_graph.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reward()`](http://michael.hahsler.net/pomdp/reference/reward.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md)
+[`estimate_belief_for_nodes()`](https://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
+[`optimal_action()`](https://michael.hahsler.net/pomdp/reference/optimal_action.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
+[`policy_graph()`](https://michael.hahsler.net/pomdp/reference/policy_graph.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reward()`](https://michael.hahsler.net/pomdp/reference/reward.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md)
 
 ## Author
 

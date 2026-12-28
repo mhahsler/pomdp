@@ -120,14 +120,14 @@ Solving a POMDP problem with the **pomdp** package consists of two
 steps:
 
 1.  Define a POMDP problem using the function
-    [`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
+    [`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
     and  
 2.  solve the problem using
-    [`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md).
+    [`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md).
 
 ### Defining a POMDP Problem
 
-The [`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+The [`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md)
 function has the following arguments, each of which corresponds to one
 of the elements of a POMDP.
 
@@ -223,24 +223,24 @@ specified in several ways:
 - As a `data.frame` created using
   [`rbind()`](https://rdrr.io/r/base/cbind.html) and the helper
   functions
-  [`T_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-  [`O_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md) and
-  [`R_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+  [`T_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+  [`O_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md) and
+  [`R_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 - A named list of matrices representing the transition probabilities or
   rewards.
 - A function with the same arguments
-  [`T_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-  [`O_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md) or
-  [`R_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md) that
+  [`T_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+  [`O_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md) or
+  [`R_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md) that
   returns the probability or reward.
 
 More details can be found in the manual page for
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 
 ### Solving a POMDP
 
 POMDP problems are solved with the function
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
 with the following arguments.
 
 ``` r
@@ -252,7 +252,7 @@ str(args(solve_POMDP))
 ```
 
 The `model` argument is a POMDP problem created using the
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md)
 function, but it can also be the name of a POMDP file using the format
 described in the [file specification section of
 ’pomdp-solve](http://www.pomdp.org/code/pomdp-file-spec.md)’. The
@@ -265,7 +265,7 @@ Available methods including `"grid"`, `"enum"`, `"twopass"`,
 `"witness"`, and `"incprune"`. Further solver parameters can be
 specified as a list in `parameters`. The list of available parameters
 can be obtained using the function
-[`solve_POMDP_parameter()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md).
+[`solve_POMDP_parameter()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md).
 Details on the other arguments can be found in the manual page for
 \`solve_POMDP()\`.
 
@@ -291,7 +291,7 @@ We will demonstrate how to use the package with the Tiger Problem
 ### Specifying the Tiger Problem
 
 The problem can be specified using the
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md)
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md)
 function as follows.
 
 ``` r
@@ -344,7 +344,8 @@ Tiger
 Note that we use for each component the way that lets us specify the
 problem in the easiest way (i.e., for observations and transitions a
 list and for rewards a data frame created with the
-[`R_()`](http://michael.hahsler.net/pomdp/reference/POMDP.md) function).
+[`R_()`](https://michael.hahsler.net/pomdp/reference/POMDP.md)
+function).
 
 ### Solving the Tiger Problem
 
@@ -464,7 +465,7 @@ sol$solution
 #> history_length = 0
 #> prune_epsilon = 0.000000
 #> save_all = true
-#> o = /tmp/Rtmpn4JJim/pomdp_1f755046282a-0
+#> o = /tmp/Rtmpbg1FQf/pomdp_1ee61a8e4e84-0
 #> fg_save = true
 #> enum_purge = normal_prune
 #> fg_type = initial
@@ -476,7 +477,7 @@ sol$solution
 #> dom_check = false
 #> stop_delta = 0.000000
 #> q_purge = normal_prune
-#> pomdp = /tmp/Rtmpn4JJim/pomdp_1f755046282a.POMDP
+#> pomdp = /tmp/Rtmpbg1FQf/pomdp_1ee61a8e4e84.POMDP
 #> mcgs_num_traj = 1000
 #> stop_criteria = weak
 #> method = grid
@@ -507,7 +508,7 @@ sol$solution
 #> [Finite Grid Method:]
 #>     [Creating grid ... done.]
 #>     [Grid has 25 points.]
-#>     Grid saved to /tmp/Rtmpn4JJim/pomdp_1f755046282a-0.belief.
+#>     Grid saved to /tmp/Rtmpbg1FQf/pomdp_1ee61a8e4e84-0.belief.
 #> The initial policy being used:
 #> Alpha List: Length=1
 #> <id=0: a=0> 
@@ -604,8 +605,8 @@ sol$solution
 #> Epoch: 90...5 vectors (delta=0.00e+00)
 #> ++++++++++++++++++++++++++++++++++++++++
 #> Solution found.  See file:
-#>  /tmp/Rtmpn4JJim/pomdp_1f755046282a-0.alpha
-#>  /tmp/Rtmpn4JJim/pomdp_1f755046282a-0.pg
+#>  /tmp/Rtmpbg1FQf/pomdp_1ee61a8e4e84-0.alpha
+#>  /tmp/Rtmpbg1FQf/pomdp_1ee61a8e4e84-0.pg
 #> ++++++++++++++++++++++++++++++++++++++++
 #> 
 #> 
@@ -644,7 +645,7 @@ The solution contains the following elements:
 
 In this section, we will visualize the policy graph provided in the
 solution by the
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
 function.
 
 ``` r

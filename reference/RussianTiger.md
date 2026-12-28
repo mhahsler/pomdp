@@ -6,12 +6,12 @@ This is a variation of the Tiger Problem introduced in Cassandra et al
 ## Format
 
 An object of class
-[POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md).
+[POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md).
 
 ## Details
 
 The original Tiger problem is available as
-[Tiger](http://michael.hahsler.net/pomdp/reference/Tiger.md). The
+[Tiger](https://michael.hahsler.net/pomdp/reference/Tiger.md). The
 original problem is an infinite-horizon problem, where when the agent
 opens a door then the problem starts over. The infinite-horizon problem
 can be solved if a discount factor \\\gamma \< 1\\ is used.
@@ -27,9 +27,9 @@ with a negative reward of -1000.
 ## See also
 
 Other POMDP_examples:
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`POMDP_example_files`](http://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
-[`Tiger`](http://michael.hahsler.net/pomdp/reference/Tiger.md)
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`POMDP_example_files`](https://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
+[`Tiger`](https://michael.hahsler.net/pomdp/reference/Tiger.md)
 
 ## Examples
 

@@ -129,22 +129,22 @@ using a single worker.
 ## See also
 
 Other POMDP:
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`update_belief()`](http://michael.hahsler.net/pomdp/reference/update_belief.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md),
-[`write_POMDP()`](http://michael.hahsler.net/pomdp/reference/write_POMDP.md)
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`update_belief()`](https://michael.hahsler.net/pomdp/reference/update_belief.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md),
+[`write_POMDP()`](https://michael.hahsler.net/pomdp/reference/write_POMDP.md)
 
 ## Author
 
@@ -235,7 +235,7 @@ sim <- simulate_POMDP(sol, n = 100, verbose = TRUE)
 #> - starting belief: 0.5 0.5
 #> 
 #>    user  system elapsed 
-#>   0.006   0.001   0.008 
+#>   0.005   0.001   0.005 
 sim
 #> $avg_reward
 #> [1] 2.81
@@ -318,7 +318,7 @@ sim <- simulate_POMDP(Tiger, return_beliefs = TRUE, verbose = TRUE)
 #> - starting belief: 0.5 0.5
 #> 
 #>    user  system elapsed 
-#>   0.390   0.013   0.403 
+#>   0.270   0.017   0.286 
 sim$avg_reward
 #> [1] -120.6051
 

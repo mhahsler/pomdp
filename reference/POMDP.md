@@ -82,7 +82,7 @@ R_(action = NA, start.state = NA, end.state = NA, observation = NA, value)
   a vector with the terminal values for each state or a matrix
   specifying the terminal rewards via a terminal value function (e.g.,
   the alpha component produced by
-  [`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md)).
+  [`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md)).
   A single 0 specifies that all terminal values are zero.
 
 - start:
@@ -128,7 +128,7 @@ R_(action = NA, start.state = NA, end.state = NA, observation = NA, value)
 ## Value
 
 An object of class POMDP containing the model specification.
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md)
 reads the object and adds a list element named `'solution'`.
 
 ## Details
@@ -233,7 +233,7 @@ reward for solvers that only support finite reward values.
 The initial belief state of the agent is a distribution over the states.
 It is used to calculate the total expected cumulative reward printed
 with the solved model. The function
-[`reward()`](http://michael.hahsler.net/pomdp/reference/reward.md) can
+[`reward()`](https://michael.hahsler.net/pomdp/reference/reward.md) can
 be used to calculate rewards for any belief.
 
 Some methods use this belief to decide which belief states to explore
@@ -280,27 +280,27 @@ pomdp-solve website: <http://www.pomdp.org>
 ## See also
 
 Other POMDP:
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
-[`simulate_POMDP()`](http://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`update_belief()`](http://michael.hahsler.net/pomdp/reference/update_belief.md),
-[`value_function()`](http://michael.hahsler.net/pomdp/reference/value_function.md),
-[`write_POMDP()`](http://michael.hahsler.net/pomdp/reference/write_POMDP.md)
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
+[`simulate_POMDP()`](https://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`update_belief()`](https://michael.hahsler.net/pomdp/reference/update_belief.md),
+[`value_function()`](https://michael.hahsler.net/pomdp/reference/value_function.md),
+[`write_POMDP()`](https://michael.hahsler.net/pomdp/reference/write_POMDP.md)
 
 Other POMDP_examples:
-[`POMDP_example_files`](http://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
-[`RussianTiger`](http://michael.hahsler.net/pomdp/reference/RussianTiger.md),
-[`Tiger`](http://michael.hahsler.net/pomdp/reference/Tiger.md)
+[`POMDP_example_files`](https://michael.hahsler.net/pomdp/reference/POMDP_example_files.md),
+[`RussianTiger`](https://michael.hahsler.net/pomdp/reference/RussianTiger.md),
+[`Tiger`](https://michael.hahsler.net/pomdp/reference/Tiger.md)
 
 ## Author
 

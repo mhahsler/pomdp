@@ -6,7 +6,7 @@ The cliff walking gridworld MDP example from Chapter 6 of the textbook
 ## Format
 
 An object of class
-[MDP](http://michael.hahsler.net/pomdp/reference/MDP.md).
+[MDP](https://michael.hahsler.net/pomdp/reference/MDP.md).
 
 ## Details
 
@@ -29,16 +29,16 @@ Introduction Second Edition, MIT Press, Cambridge, MA.
 ## See also
 
 Other MDP_examples:
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`Maze`](http://michael.hahsler.net/pomdp/reference/Maze.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`Maze`](https://michael.hahsler.net/pomdp/reference/Maze.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md)
 
 Other gridworld:
-[`DynaMaze`](http://michael.hahsler.net/pomdp/reference/DynaMaze.md),
-[`Maze`](http://michael.hahsler.net/pomdp/reference/Maze.md),
-[`Windy_gridworld`](http://michael.hahsler.net/pomdp/reference/Windy_gridworld.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md)
+[`DynaMaze`](https://michael.hahsler.net/pomdp/reference/DynaMaze.md),
+[`Maze`](https://michael.hahsler.net/pomdp/reference/Maze.md),
+[`Windy_gridworld`](https://michael.hahsler.net/pomdp/reference/Windy_gridworld.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
 
 ## Examples
 

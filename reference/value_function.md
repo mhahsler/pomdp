@@ -2,8 +2,8 @@
 
 Extracts the value function from a solved model. Extracts the alpha
 vectors describing the value function. This is similar to
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md) which
-in addition returns the action prescribed by the solution.
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md)
+which in addition returns the action prescribed by the solution.
 
 ## Usage
 
@@ -28,8 +28,8 @@ plot_value_function(
 
 - model:
 
-  a solved [POMDP](http://michael.hahsler.net/pomdp/reference/POMDP.md)
-  or [MDP](http://michael.hahsler.net/pomdp/reference/MDP.md).
+  a solved [POMDP](https://michael.hahsler.net/pomdp/reference/POMDP.md)
+  or [MDP](https://michael.hahsler.net/pomdp/reference/MDP.md).
 
 - drop:
 
@@ -39,7 +39,7 @@ plot_value_function(
 - projection:
 
   Sample in a projected belief space. See
-  [`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md)
+  [`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md)
   for details.
 
 - epoch:
@@ -87,52 +87,53 @@ Plots the value function of a POMDP solution as a line plot. The
 solution is projected on two states (i.e., the belief for the other
 states is held constant at zero). The value function can also be
 visualized using
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md).
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md).
 
 ## See also
 
 Other policy:
-[`estimate_belief_for_nodes()`](http://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
-[`optimal_action()`](http://michael.hahsler.net/pomdp/reference/optimal_action.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`plot_policy_graph()`](http://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
-[`policy()`](http://michael.hahsler.net/pomdp/reference/policy.md),
-[`policy_graph()`](http://michael.hahsler.net/pomdp/reference/policy_graph.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reward()`](http://michael.hahsler.net/pomdp/reference/reward.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
+[`estimate_belief_for_nodes()`](https://michael.hahsler.net/pomdp/reference/estimate_belief_for_nodes.md),
+[`optimal_action()`](https://michael.hahsler.net/pomdp/reference/optimal_action.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`plot_policy_graph()`](https://michael.hahsler.net/pomdp/reference/plot_policy_graph.md),
+[`policy()`](https://michael.hahsler.net/pomdp/reference/policy.md),
+[`policy_graph()`](https://michael.hahsler.net/pomdp/reference/policy_graph.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reward()`](https://michael.hahsler.net/pomdp/reference/reward.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md)
 
 Other POMDP:
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`POMDP()`](http://michael.hahsler.net/pomdp/reference/POMDP.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`plot_belief_space()`](http://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
-[`projection()`](http://michael.hahsler.net/pomdp/reference/projection.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`sample_belief_space()`](http://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
-[`simulate_POMDP()`](http://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
-[`solve_POMDP()`](http://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
-[`solve_SARSOP()`](http://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md),
-[`update_belief()`](http://michael.hahsler.net/pomdp/reference/update_belief.md),
-[`write_POMDP()`](http://michael.hahsler.net/pomdp/reference/write_POMDP.md)
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`POMDP()`](https://michael.hahsler.net/pomdp/reference/POMDP.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`plot_belief_space()`](https://michael.hahsler.net/pomdp/reference/plot_belief_space.md),
+[`projection()`](https://michael.hahsler.net/pomdp/reference/projection.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`sample_belief_space()`](https://michael.hahsler.net/pomdp/reference/sample_belief_space.md),
+[`simulate_POMDP()`](https://michael.hahsler.net/pomdp/reference/simulate_POMDP.md),
+[`solve_POMDP()`](https://michael.hahsler.net/pomdp/reference/solve_POMDP.md),
+[`solve_SARSOP()`](https://michael.hahsler.net/pomdp/reference/solve_SARSOP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md),
+[`update_belief()`](https://michael.hahsler.net/pomdp/reference/update_belief.md),
+[`write_POMDP()`](https://michael.hahsler.net/pomdp/reference/write_POMDP.md)
 
-Other MDP: [`MDP()`](http://michael.hahsler.net/pomdp/reference/MDP.md),
-[`MDP2POMDP`](http://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
-[`MDP_policy_functions`](http://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
-[`accessors`](http://michael.hahsler.net/pomdp/reference/accessors.md),
-[`actions()`](http://michael.hahsler.net/pomdp/reference/actions.md),
-[`add_policy()`](http://michael.hahsler.net/pomdp/reference/add_policy.md),
-[`gridworld`](http://michael.hahsler.net/pomdp/reference/gridworld.md),
-[`reachable_and_absorbing`](http://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
-[`regret()`](http://michael.hahsler.net/pomdp/reference/regret.md),
-[`simulate_MDP()`](http://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
-[`solve_MDP()`](http://michael.hahsler.net/pomdp/reference/solve_MDP.md),
-[`transition_graph()`](http://michael.hahsler.net/pomdp/reference/transition_graph.md)
+Other MDP:
+[`MDP()`](https://michael.hahsler.net/pomdp/reference/MDP.md),
+[`MDP2POMDP`](https://michael.hahsler.net/pomdp/reference/MDP2POMDP.md),
+[`MDP_policy_functions`](https://michael.hahsler.net/pomdp/reference/MDP_policy_functions.md),
+[`accessors`](https://michael.hahsler.net/pomdp/reference/accessors.md),
+[`actions()`](https://michael.hahsler.net/pomdp/reference/actions.md),
+[`add_policy()`](https://michael.hahsler.net/pomdp/reference/add_policy.md),
+[`gridworld`](https://michael.hahsler.net/pomdp/reference/gridworld.md),
+[`reachable_and_absorbing`](https://michael.hahsler.net/pomdp/reference/reachable_and_absorbing.md),
+[`regret()`](https://michael.hahsler.net/pomdp/reference/regret.md),
+[`simulate_MDP()`](https://michael.hahsler.net/pomdp/reference/simulate_MDP.md),
+[`solve_MDP()`](https://michael.hahsler.net/pomdp/reference/solve_MDP.md),
+[`transition_graph()`](https://michael.hahsler.net/pomdp/reference/transition_graph.md)
 
 ## Author
 
