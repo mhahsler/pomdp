@@ -1,7 +1,7 @@
 Package: pomdp
 Title: Infrastructure for Partially Observable Markov Decision Processes (POMDP)
-Version: 1.2.9
-Date: 2026-xx-xx
+Version: 1.2.8
+Date: 2026-12-28
 Authors@R: c(
     person(given = "Michael",
        family = "Hahsler",
