@@ -173,10 +173,10 @@ sol
 #>     ‘start’, ‘info’, ‘solution’
 
 policy_graph(sol)
-#> IGRAPH b187823 D--- 5 10 -- 
+#> IGRAPH 4dab9ca D--- 5 10 -- 
 #> + attr: label (v/c), id (v/n), action (v/c), size (v/n), label (e/c),
 #> | observation (e/c), arrow.size (e/n)
-#> + edges from b187823:
+#> + edges from 4dab9ca:
 #>  [1] 1->3 2->3 3->4 4->5 5->3 1->3 2->1 3->2 4->3 5->3
 
 ## visualization
@@ -266,10 +266,10 @@ plot_policy_graph(sol, engine = "visNetwork", layout = "layout_in_circle", smoot
 sol <- solve_POMDP(model = Tiger, horizon = 4, method = "incprune")
 
 policy_graph(sol)
-#> IGRAPH 759c67d DN-- 26 46 -- 
+#> IGRAPH 7f19436 DN-- 26 46 -- 
 #> + attr: layout (g/n), name (v/c), id (v/c), epoch (v/n), action (v/c),
 #> | size (v/n), label (e/c), observation (e/c), arrow.size (e/n)
-#> + edges from 759c67d (vertex names):
+#> + edges from 7f19436 (vertex names):
 #>  [1] 1-1\nopen-left ->2-5\nlisten     1-2\nlisten    ->2-5\nlisten    
 #>  [3] 1-3\nlisten    ->2-5\nlisten     1-4\nlisten    ->2-6\nlisten    
 #>  [5] 1-5\nlisten    ->2-7\nlisten     1-6\nlisten    ->2-7\nlisten    

@@ -12,14 +12,15 @@
 Source:
 [`inst/CITATION`](https://github.com/mhahsler/pomdp/blob/master/inst/CITATION)
 
-Hahsler M (????). *pomdp: Infrastructure for Partially Observable Markov
-Decision Processes (POMDP)*. R package version 1.2.9,
+Hahsler M (2026). *pomdp: Infrastructure for Partially Observable Markov
+Decision Processes (POMDP)*. R package version 1.2.8,
 <https://github.com/mhahsler/pomdp>.
 
     @Manual{,
       title = {pomdp: Infrastructure for Partially Observable Markov Decision Processes (POMDP)},
       author = {Michael Hahsler},
-      note = {R package version 1.2.9},
+      year = {2026},
+      note = {R package version 1.2.8},
       url = {https://github.com/mhahsler/pomdp},
     }
 

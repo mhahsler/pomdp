@@ -341,8 +341,8 @@ data.frame(
   simulated_reward = c(sim_reward(sol_grid), sim_reward(sol_ip))
 )
 #>     method seconds alpha_vectors expected_reward simulated_reward
-#> 1     grid   0.472             5       0.5332253        0.5357717
-#> 2 incprune   0.083             8       0.5332254        0.5357717
+#> 1     grid   0.329             5       0.5332253        0.5357717
+#> 2 incprune   0.074             8       0.5332254        0.5357717
 ```
 
 Incremental pruning keeps more alpha vectors because it does not skip

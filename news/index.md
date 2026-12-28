@@ -1,6 +1,6 @@
 # Changelog
 
-## pomdp 1.2.8 (12/28/2026)
+## pomdp 1.2.8 (2026-12-28)
 
 - src: Force symbols
 - New function

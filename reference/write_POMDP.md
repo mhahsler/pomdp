@@ -106,7 +106,7 @@ data(Tiger)
 ## show the POMDP file that would be written.
 write_POMDP(Tiger, file = stdout())
 #> # POMDP File: Tiger Problem
-#> # Produced with R package pomdp (created: Mon Dec 28 20:29:57 2026)
+#> # Produced with R package pomdp (created: Mon Dec 28 21:28:35 2026)
 #> 
 #> discount: 0.75
 #> values: reward
