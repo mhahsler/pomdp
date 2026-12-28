@@ -22,6 +22,7 @@ Provides the infrastructure to define and analyze solutions to Partially Observa
 Useful links:
 \itemize{
   \item \url{https://github.com/mhahsler/pomdp}
+  \item \url{https://michael.hahsler.net/pomdp/}
   \item Report bugs at \url{https://github.com/mhahsler/pomdp/issues}
 }
 

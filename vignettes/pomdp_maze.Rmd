@@ -1,0 +1,316 @@
+---
+title: "A POMDP Maze Gridworld with Perceptual Aliasing"
+author: "Michael Hahsler"
+bibliography: references.bib
+link-citations: yes
+vignette: >
+  %\VignetteIndexEntry{A POMDP Maze with Perceptual Aliasing}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+output:
+  rmarkdown::html_vignette
+---
+
+```{r chunk-options, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", warning = TRUE)
+```
+
+```{r setup}
+library(pomdp)
+```
+
+## Introduction
+
+The gridworld helpers in **pomdp** [@Hahsler2025] create gridworld MDPs, but gridworlds
+become more interesting as POMDPs: an agent that cannot see where it is has to
+decide based on what it senses. This vignette defines such a maze, solves it,
+and explains how to read the resulting policy. The maze is the 4x3 world from
+@Russell2021 with slippery moves and a pit next to the goal. Solving uses the
+finite-grid method from pomdp-solve [@Cassandra2015], and the policy
+concepts follow @Kaelbling1998.
+
+## Defining the maze
+
+`gridworld_init()` provides the states, the actions (`"up"`, `"right"`, `"down"`, `"left"`),
+and a deterministic transition function. The maze has one wall, an absorbing goal
+(reward +1), and an absorbing pit (reward -1). Every other step costs 0.04.
+
+```{r define-grid}
+dim   <- c(3, 4)
+walls <- "s(2,2)"
+goal  <- "s(1,4)"
+pit   <- "s(2,4)"
+
+gw <- gridworld_init(
+  dim,
+  unreachable_states = walls,
+  absorbing_states   = c(goal, pit),
+  labels = list("s(1,4)" = "Goal", "s(2,4)" = "Pit")
+)
+```
+
+**Slippery moves.** The agent moves in the intended direction with probability 0.8 and slips
+to each of the two perpendicular directions with probability 0.1. A move into a wall
+or the border leaves the agent in place.
+
+```{r transitions}
+side <- function(a)
+  switch(a, up = , down = c("left", "right"), left = , right = c("up", "down"))
+
+trans <- function(action, start.state, end.state) {
+  if (start.state %in% c(goal, pit))
+    return(as.integer(end.state == start.state))
+  
+  0.8 * gw$transition_prob(action,          start.state, end.state) +
+  0.1 * gw$transition_prob(side(action)[1], start.state, end.state) +
+  0.1 * gw$transition_prob(side(action)[2], start.state, end.state)
+}
+```
+
+**Perceptual aliasing.** The agent cannot observe its position. It only senses which of its four sides
+are blocked by the border or a wall (for example `"ul"` means up and left are blocked).
+Different cells give the same observation, so the observation does not identify the state.
+In the goal and the pit, the agent observes `"goal"` and `"pit"`.
+
+```{r observations}
+blocked <- function(s) {
+  rc <- gridworld_s2rc(s)
+  nb <- list(up = rc + c(-1, 0), right = rc + c(0, 1),
+             down = rc + c(1, 0), left = rc + c(0, -1))
+  vapply(nb, function(p) !(gridworld_rc2s(p) %in% gw$states), logical(1))
+}
+
+obs_of <- function(s) {
+  if (s == goal) return("goal")
+  if (s == pit)  return("pit")
+  b <- blocked(s)
+  if (!any(b)) "open" else paste(substr(names(b)[b], 1, 1), collapse = "")
+}
+
+obs_labels <- unique(vapply(gw$states, obs_of, character(1)))
+table(vapply(gw$states, obs_of, character(1)))
+```
+
+For example, the observation `"ud"` (blocked above and below) is made in several cells,
+and the agent has to use its history to tell them apart.
+
+**The POMDP.** The agent starts in a uniformly random non-terminal cell.
+
+```{r define-pomdp}
+maze <- POMDP(
+  states           = gw$states,
+  actions          = gw$actions,
+  observations     = obs_labels,
+  transition_prob  = trans,
+  observation_prob = function(action, end.state, observation)
+                       as.integer(obs_of(end.state) == observation),
+  reward = rbind(
+    R_(value = -0.04),
+    R_(end.state = goal, value = 1),
+    R_(end.state = pit,  value = -1),
+    R_(start.state = goal, value = 0),
+    R_(start.state = pit,  value = 0)
+  ),
+  discount = 0.95,
+  start    = setdiff(gw$states, c(goal, pit)),
+  info     = gw$info,
+  name     = "4x3 maze"
+)
+
+# convert the R functions to matrices (needed for fast simulation)
+maze <- normalize_POMDP(maze)
+```
+
+## Showing the maze
+
+`gridworld_plot()` shows the empty maze. With `states = TRUE`, the state names `s(<row>,<col>)` are added.
+These are the names used in the policy table below.
+
+```{r plot-maze, fig.width=6, fig.height=4}
+gridworld_plot(maze, states = TRUE)
+```
+
+## Solving the POMDP
+
+```{r solve}
+sol <- solve_POMDP(maze, method = "grid", parameter = list(fg_points = 100))
+sol
+```
+
+## Interpreting the policy
+
+A POMDP policy cannot be a table of states to actions, because the agent does not know the state.
+The agent maintains a **belief** $b$, a probability distribution over the states, and the policy
+maps beliefs to actions. The finite-grid solution represents the value function by
+a set of **alpha vectors**. Each row of the policy table is one alpha vector: its entries
+are the expected long-term reward when starting in each state, and `action` is the action
+that goes with it.
+
+```{r policy-table}
+policy(sol)
+```
+
+For a belief $b$, the expected reward of an alpha vector $\alpha$ is $b \cdot \alpha$.
+The agent takes the action of the alpha vector with the largest value. For example, with the
+agent known to be in `s(3,1)` (the bottom left corner) the best action is:
+
+```{r optimal-action}
+b <- structure(rep(0, length(maze$states)), names = maze$states)
+b["s(3,1)"] <- 1
+optimal_action(sol, belief = b)
+
+# and under the initial (uniform) belief
+optimal_action(sol)
+```
+
+The **value function** is the upper surface of the alpha vectors: the expected
+reward as a function of the belief. It lives in a belief space with one dimension per state,
+so we project it onto the belief line between two states, `s(1,3)` (next to the goal)
+and `s(2,3)` (next to the pit). All other states have belief 0.
+
+```{r value-function, fig.width=6, fig.height=4}
+plot_value_function(sol, projection = c("s(1,3)", "s(2,3)"))
+```
+
+Each line is one alpha vector. The action `right` (orange) is the best choice only
+when the agent is almost sure that it is at `s(1,3)`, where it reaches the goal. As the belief
+shifts toward `s(2,3)`, moving right risks the pit, and its value drops below zero. The other lines
+are flatter: `up` is the safe choice when the agent is unsure.
+
+The **policy graph** shows what the agent does over time.
+
+```{r policy-graph, fig.width=8, fig.height=6}
+# The layout is random, so we set a seed. Drawing outside the plot region
+# (xpd = NA) and a margin keep the labels of self-loops from being cut off.
+set.seed(1)
+op <- par(xpd = NA)
+plot_policy_graph(sol, margin = 0.2)
+par(op)
+```
+
+* Each **node** is an alpha vector with its action written inside. The pie chart shows
+  a typical belief for which the node is optimal, so you see which states the agent
+  considers likely in that node.
+* Each **edge** is labeled with the observations that lead from a node to the next node after
+  the action is executed. The agent only needs to remember its current node, not the whole history.
+* Start at the node for the initial belief, execute its action, make an observation, and
+  follow the matching edge. Repeating this gives the agent's behavior.
+
+The same graph is available as a table. Each row is a node with its action, and the
+other columns give the next node for each observation.
+
+```{r policy-graph-table}
+sol$solution$pg[[1]]
+```
+
+The initial node is `r sol$solution$initial_pg_node`. Reading the table gives the policy:
+
+* With the uniform initial belief, the agent first moves `left`.
+* After that, the agent mostly reacts to the current observation:
+  * wall above (`u`, `ul`) or only above and below (`ud`): move `right`.
+  * wall on the left or below (`l`, `d`, `dl`, `rl`): move `up`.
+  * wall to the right and below (`rd`, the bottom right corner): move `left`, away from the pit.
+* The observations `goal` and `pit` end the episode, so the next action does not matter.
+
+Because the agent cannot tell cells with the same observation apart, it follows these simple rules
+instead of a route that depends on its exact position. This also copes with slips: an unintended move
+only changes the next observation, and the agent reacts to that.
+
+## Simulating the agent
+
+We simulate 1000 episodes and report the average discounted reward.
+
+```{r simulate}
+set.seed(2026)
+sim <- simulate_POMDP(sol, n = 1000, horizon = 50)
+sim$avg_reward
+```
+
+This can be compared with the expected reward under the initial belief given
+by the solution:
+
+```{r expected-reward}
+reward(sol)
+```
+
+## Comparing solution methods
+
+So far we used the finite-grid method, which approximates the value function using a fixed
+set of belief points. Incremental pruning [@Cassandra1997;@Zhang1996] is an exact
+dynamic programming method. It computes all alpha vectors that are optimal for some belief
+and stops when the value function changes less than a tolerance. It does not depend on a belief grid,
+but it becomes expensive for larger problems and can therefore only be used for
+tiny examples. We solve the maze with both methods and time them.
+
+```{r compare-solve}
+time_grid <- system.time(
+  sol_grid <- solve_POMDP(maze, method = "grid", parameter = list(fg_points = 5000))
+)[["elapsed"]]
+
+time_ip <- system.time(
+  sol_ip <- solve_POMDP(maze, method = "incprune")
+)[["elapsed"]]
+```
+
+The following table compares the two solutions. The simulation uses the same seed for both methods.
+
+```{r compare-table}
+sim_reward <- function(sol) {
+  set.seed(2026)
+  simulate_POMDP(sol, n = 1000, horizon = 50)$avg_reward
+}
+
+data.frame(
+  method = c("grid", "incprune"),
+  seconds = c(time_grid, time_ip),
+  alpha_vectors = c(nrow(policy(sol_grid)), nrow(policy(sol_ip))),
+  expected_reward = c(reward(sol_grid), reward(sol_ip)),
+  simulated_reward = c(sim_reward(sol_grid), sim_reward(sol_ip))
+)
+```
+
+Incremental pruning keeps more alpha vectors because it does not skip any that are optimal for some belief.
+Its policy graph is therefore larger.
+It basically keeps track of the actual state.
+
+
+```{r policy-graph-incprune, fig.width=8, fig.height=6}
+set.seed(1)
+op <- par(xpd = NA)
+plot_policy_graph(sol_ip, margin = 0.2)
+par(op)
+```
+
+To see whether the two policies differ, we compare them on 1000 random beliefs. For each belief, we
+find the optimal action and the value (the largest expected reward over the alpha vectors) for each solution.
+
+```{r compare-beliefs}
+set.seed(1)
+B <- sample_belief_space(maze, n = 1000)
+
+best_action <- function(sol, B)
+  apply(B, 1, function(b) as.character(optimal_action(sol, belief = b)))
+
+best_value <- function(sol, B)
+  apply(B, 1, function(b) max(as.matrix(policy(sol)[, maze$states]) %*% b))
+
+a_grid <- best_action(sol_grid, B)
+a_ip   <- best_action(sol_ip, B)
+
+# actions chosen by each method
+table(grid = a_grid, incprune = a_ip)
+
+# the same action is chosen for this share of the beliefs
+mean(a_grid == a_ip)
+
+# value gained by the exact method (positive means incprune is better)
+summary(best_value(sol_ip, B) - best_value(sol_grid, B))
+```
+
+For this maze, the two methods choose the same action for nearly all beliefs and their values are
+almost identical. The finite-grid method found an almost optimal policy with fewer alpha vectors.
+Incremental pruning is exact, but its cost grows quickly with the number of states, actions,
+and observations. A reasonable approach is to use an exact method when the problem is small enough
+and to use the finite-grid method (or another approximate method) otherwise.
+
+## References

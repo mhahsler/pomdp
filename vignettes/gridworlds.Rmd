@@ -1,7 +1,8 @@
 ---
-title: "Gridworlds in pomdp"
+title: "Gridworlds MDPs in pomdp"
 author: "Michael Hahsler"
 bibliography: references.bib
+link-citations: yes
 vignette: >
   %\VignetteIndexEntry{Gridworlds in pomdp}
   %\VignetteEngine{knitr::rmarkdown}
@@ -10,19 +11,8 @@ output:
   rmarkdown::html_vignette
 ---
 
-```{r, include = FALSE}
-has_gifski <- requireNamespace("gifski", quietly = TRUE)
-animation_display <- if (has_gifski) "animate" else "last"
-
-chunk_options <- list(
-  collapse = TRUE,
-  comment = "#>",
-  warning = TRUE
-)
-if (has_gifski) {
-  chunk_options$animation.hook <- knitr::hook_gifski
-}
-do.call(knitr::opts_chunk$set, chunk_options)
+```{r chunk-options, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", warning = TRUE)
 ```
 
 ```{r setup}
@@ -42,7 +32,7 @@ to make defining and experimenting with gridworlds easy.
 Many gridworlds represent mazes with start and goal states that the agent needs to solve.
 Mazes can be easily defined. Here we create the Dyna Maze from Chapter 8 in [@Sutton1998].
 
-```{r}
+```{r dyna-maze}
 x <- gridworld_maze_MDP(
                 dim = c(6,9),
                 start = "s(3,1)",
@@ -65,11 +55,18 @@ The actions are `"up"`, `"right"`,  `"down"`, and  `"left"`.
 Conversion between state labels and the position in the matrix (row and column 
 index) can be done with `gridworld_s2rc()` and `gridworld_rc2s()`, respectively.
 
+The maze can be shown with `gridworld_plot()`. Walls are gray and the start and goal
+states are labeled.
+
+```{r plot-maze}
+gridworld_plot(x)
+```
+
 The transition graph can be visualized. Note, the transition from the state below the
 goal state back to the start state shows that the maze restarts the agent once it reaches
 the goal and collects the goal reward.
 
-```{r}
+```{r transition-graph}
 gridworld_plot_transition_graph(x)
 ```
 
@@ -82,7 +79,7 @@ The returned information can be used to build a custom gridworld MDP.
 
 The gridworld can be accessed as a matrix.
 
-```{r}
+```{r matrix-access}
 gridworld_matrix(x)
 gridworld_matrix(x, what = "labels")
 gridworld_matrix(x, what = "reachable")
@@ -95,20 +92,20 @@ available for solved problems that contain a policy.
 
 Gridworld MDPs are solved like any other MDP.
 
-```{r}
+```{r solve-value-iteration}
 sol <- solve_MDP(x, method = "value_iteration")
 sol
 ```
 
 Detailed information about the solution can be accessed.
 
-```{r}
+```{r solution-details}
 sol$solution
 ```
 
 Now the policy and the state values are available as a matrix.
 
-```{r}
+```{r solution-matrices}
 gridworld_matrix(sol, what = "values")
 gridworld_matrix(sol, what = "actions")
 ```
@@ -116,54 +113,14 @@ gridworld_matrix(sol, what = "actions")
 A visual presentation with the state value represented by color (darker is larger),
 the policy represented by action arrows, and the labels added is also available.
 
-```{r}
+```{r plot-policy}
 gridworld_plot_policy(sol)
 ```
 
 We see that value iteration found a clear path from the start state towards the goal state following
 increasing state values. 
 
-## Experimenting with Solvers
+Animations that compare how different solvers find a solution are available in the
+[Comparing Solvers on a Gridworld](https://michael.hahsler.net/pomdp/articles/gridworld_solvers.html) article on the package website.
 
-It is interesting to look how different solvers find a solution. We can visualize how the policy and 
-state values change after each iteration. For example, we can stop the algorithm after
-a given number of iterations and visualize the progress.
-
-```{r}
-sol <- solve_MDP(x, method = "value_iteration", N = 5)
-gridworld_plot_policy(sol, zlim = c(0, 2), sub = "Iteration 5")
-```
-The solver creates a warning indicating that the solution has not converged after only
-5 iterations. In the visualization, we see that value iteration has expanded values from the 
-goal state up to 5 squares away. To make this analysis easier, we can use 
-`gridworld_animate()` to draw a visualization after each iteration.
-
-```{r}
-gridworld_animate(x, "value_iteration", n = 5, zlim = c(0, 2))
-```
-When `gifski` is installed, R Markdown combines the individual frames into an
-animation. Otherwise, the vignette displays the final frame as a static plot.
-
-```{r, fig.show=animation_display}
-gridworld_animate(x, "value_iteration", n = 20, zlim = c(0, 2))
-```
-
-It is easy to see how value iteration propagates value from the goal to the start.
-In the following, we create animations for more solving methods.
-
-
-```{r, fig.show=animation_display}
-gridworld_animate(x, "policy_iteration", n = 20, zlim = c(0, 2))
-```
-
-```{r, fig.show=animation_display}
-gridworld_animate(x, "q_learning", n = 20, zlim = c(0, 2),  horizon = 100)
-```
-
-```{r, fig.show=animation_display}
-gridworld_animate(x, "sarsa", n = 20, zlim = c(0, 2), horizon = 100)
-```
-
-```{r, fig.show=animation_display}
-gridworld_animate(x, "expected_sarsa", n = 20, zlim = c(0, 2), horizon = 100, alpha = 1)
-```
+## References

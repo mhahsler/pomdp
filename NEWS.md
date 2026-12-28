@@ -1,9 +1,10 @@
-# pomdp 1.2.7.1 (unreleased)
+# pomdp 1.2.8 (12/28/2026)
+* src: Force symbols
+* New function `gridworld_plot()` shows an (unsolved) gridworld maze.
+* `gridworld_plot_policy()` gained the argument `zlim`. State values outside
+  `zlim` are now clamped to the color scale instead of being drawn white.
 
-
-
-
-# pomdp 1.2.7 (09/22/1026)
+# pomdp 1.2.7 (09/22/2026)
 
 ## Bugfixes
 

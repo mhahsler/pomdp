@@ -7,6 +7,7 @@
 \alias{gridworld_s2rc}
 \alias{gridworld_rc2s}
 \alias{gridworld_matrix}
+\alias{gridworld_plot}
 \alias{gridworld_plot_policy}
 \alias{gridworld_plot_transition_graph}
 \alias{gridworld_animate}
@@ -41,6 +42,18 @@ gridworld_rc2s(rc)
 
 gridworld_matrix(model, epoch = 1L, what = "states")
 
+gridworld_plot(
+  model,
+  states = FALSE,
+  labels = TRUE,
+  main = NULL,
+  col = c("white", "gray70"),
+  cex = 1,
+  offset = 0.5,
+  lines = TRUE,
+  ...
+)
+
 gridworld_plot_policy(
   model,
   epoch = 1L,
@@ -49,6 +62,7 @@ gridworld_plot_policy(
   labels = TRUE,
   absorbing_state_action = FALSE,
   main = NULL,
+  zlim = NULL,
   cex = 1,
   offset = 0.5,
   lines = TRUE,
@@ -108,7 +122,8 @@ dimensions as element \code{gridworld_dim}.}
 \item{rc}{a vector of length two with the row and column coordinate of a
 state in the gridworld matrix.}
 
-\item{model, x}{a solved gridworld MDP.}
+\item{model, x}{a gridworld MDP. Functions that show values or actions need
+a solved model.}
 
 \item{epoch}{epoch for unconverged finite-horizon solutions.}
 
@@ -116,15 +131,12 @@ state in the gridworld matrix.}
 \code{"states"}, \code{"labels"}, \code{"values"}, \code{"actions"}, \code{"absorbing"}, and
 \code{"reachable"}.}
 
-\item{actions}{how to show actions. Options are:
-simple \code{"character"}, \code{"unicode"} arrows (needs to be supported by the used font),
-\code{"label"} of the action, and  \code{"none"} to suppress showing the action.}
-
 \item{states}{logical; show state names.}
 
-\item{absorbing_state_action}{logical; show the value and the action for absorbing states.}
-
 \item{main}{a main title for the plot. Defaults to the name of the problem.}
+
+\item{col}{colors for reachable cells and for walls (unreachable states) in
+\code{gridworld_plot()}.}
 
 \item{cex}{expansion factor for the action.}
 
@@ -133,6 +145,16 @@ simple \code{"character"}, \code{"unicode"} arrows (needs to be supported by the
 \item{lines}{logical; draw lines to separate states.}
 
 \item{...}{further arguments are passed on to \code{igraph::plot.igraph()}.}
+
+\item{actions}{how to show actions. Options are:
+simple \code{"character"}, \code{"unicode"} arrows (needs to be supported by the used font),
+\code{"label"} of the action, and  \code{"none"} to suppress showing the action.}
+
+\item{absorbing_state_action}{logical; show the value and the action for absorbing states.}
+
+\item{zlim}{numeric vector of length two; limits of the color scale used to
+visualize the state values. Values outside the limits are clamped to the
+limits (instead of being drawn blank). Defaults to the range of the values.}
 
 \item{hide_unreachable_states}{logical; do not show unreachable states.}
 
@@ -147,8 +169,6 @@ graph does not fit inside the plotting area.}
 \item{method}{an MDP solution method for \code{\link[=solve_MDP]{solve_MDP()}}.}
 
 \item{n}{number of iterations to animate.}
-
-\item{zlim}{limits for visualizing the state value.}
 }
 \description{
 Helper functions for gridworld MDPs to convert between state names and
@@ -259,6 +279,9 @@ DynaMaze
 
 gridworld_matrix(DynaMaze)
 gridworld_matrix(DynaMaze, what = "labels")
+
+# show the empty maze (walls are gray)
+gridworld_plot(DynaMaze)
 
 gridworld_plot_transition_graph(DynaMaze)
 # Note that the problems resets if the goal state would be reached.

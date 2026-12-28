@@ -196,3 +196,45 @@ test_that("unreachable POMDP states are removed without changing observations", 
     c(1L, 3L)
   )
 })
+
+test_that("gridworld_plot_policy clamps values to zlim", {
+  maze <- gridworld_maze_MDP(dim = c(3, 3), start = "s(3,1)", goal = "s(1,3)",
+                             discount = 0.9)
+  sol <- solve_MDP(maze)
+  U <- gridworld_matrix(sol, what = "value")
+
+  shown <- NULL
+  local_mocked_bindings(image = function(z, ...) {
+    plot.new()
+    shown <<- list(z = z, args = list(...))
+  })
+  pdf(NULL)
+  on.exit(dev.off())
+
+  zlim <- c(0, 0.5 * max(U, na.rm = TRUE))
+  gridworld_plot_policy(sol, zlim = zlim)
+  expect_lte(max(shown$z, na.rm = TRUE), zlim[2])
+  expect_gte(min(shown$z, na.rm = TRUE), zlim[1])
+  expect_equal(shown$args$zlim, zlim)
+
+  # default: range of the values
+  gridworld_plot_policy(sol)
+  expect_equal(shown$args$zlim, range(U, na.rm = TRUE))
+})
+
+test_that("gridworld_plot shows an unsolved gridworld", {
+  maze <- gridworld_maze_MDP(dim = c(3, 4), start = "s(3,1)", goal = "s(1,4)",
+                             walls = "s(2,2)")
+  shown <- NULL
+  local_mocked_bindings(image = function(z, ...) {
+    plot.new()
+    shown <<- z
+  })
+  pdf(NULL)
+  on.exit(dev.off())
+
+  expect_no_error(gridworld_plot(maze))
+  expect_equal(dim(shown), c(4L, 3L))        # transposed gridworld matrix
+  expect_equal(sum(shown), 1)                # exactly one wall
+  expect_no_error(gridworld_plot(maze, states = TRUE, labels = FALSE))
+})

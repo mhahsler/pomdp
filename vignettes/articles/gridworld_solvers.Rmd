@@ -1,0 +1,97 @@
+---
+title: "Comparing MDP Solvers on a Gridworld"
+author: "Michael Hahsler"
+vignette: >
+  %\VignetteIndexEntry{Comparing Solvers on a Gridworld}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+output: rmarkdown::html_vignette
+bibliography: ../references.bib
+link-citations: yes
+---
+
+```{r chunk-options, include = FALSE}
+has_gifski <- requireNamespace("gifski", quietly = TRUE)
+animation_display <- if (has_gifski) "animate" else "last"
+
+chunk_options <- list(
+  collapse = TRUE,
+  comment = "#>",
+  warning = TRUE
+)
+if (has_gifski) {
+  chunk_options$animation.hook <- knitr::hook_gifski
+}
+do.call(knitr::opts_chunk$set, chunk_options)
+```
+
+```{r setup}
+library(pomdp)
+```
+
+This article uses the gridworld helpers in **pomdp** [@Hahsler2025],[@Hahsler2024] to animate how
+different solvers find a solution. It continues the *Gridworlds in pomdp* vignette. We use the
+Dyna Maze from Chapter 8 in [@Sutton1998].
+
+```{r dyna-maze}
+x <- gridworld_maze_MDP(
+                dim = c(6,9),
+                start = "s(3,1)",
+                goal = "s(1,9)",
+                walls = c("s(2,3)", "s(3,3)", "s(4,3)",
+                          "s(5,6)",
+                          "s(1,8)", "s(2,8)", "s(3,8)"),
+                goal_reward = 1,
+                step_cost = 0,
+                restart = TRUE,
+                discount = 0.95,
+                name = "Dyna Maze",
+                )
+
+x
+
+gridworld_plot(x)
+```
+
+## Experimenting with Solvers
+
+It is interesting to look how different solvers find a solution. We can visualize how the policy and 
+state values change after each iteration. When `gifski` is installed, R Markdown combines the individual frames into an
+animation. Otherwise, the vignette displays the final frame as a static plot.
+
+
+### Value Iteration
+
+```{r animate-vi-20, fig.show=animation_display}
+gridworld_animate(x, "value_iteration", n = 20, zlim = c(0, 1))
+```
+
+It is easy to see how value iteration propagates value from the goal to the start.
+In the following, we create animations for more solving methods.
+
+### Policy Iteration
+
+```{r animate-policy-iteration, fig.show=animation_display}
+gridworld_animate(x, "policy_iteration", n = 20, zlim = c(0, 1))
+```
+
+### Q-Learning
+
+
+```{r animate-q-learning, fig.show=animation_display}
+gridworld_animate(x, "q_learning", n = 20, zlim = c(0, 1),  horizon = 100)
+```
+
+### Sarsa
+
+```{r animate-sarsa, fig.show=animation_display}
+gridworld_animate(x, "sarsa", n = 20, zlim = c(0, 1), horizon = 100)
+```
+
+### Expected Sarsa
+
+```{r animate-expected-sarsa, fig.show=animation_display}
+gridworld_animate(x, "expected_sarsa", n = 20, zlim = c(0, 1), horizon = 100, alpha = 1)
+```
+
+## References

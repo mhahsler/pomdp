@@ -112,6 +112,9 @@
 #' gridworld_matrix(DynaMaze)
 #' gridworld_matrix(DynaMaze, what = "labels")
 #'
+#' # show the empty maze (walls are gray)
+#' gridworld_plot(DynaMaze)
+#'
 #' gridworld_plot_transition_graph(DynaMaze)
 #' # Note that the problems resets if the goal state would be reached.
 #'
@@ -294,7 +297,8 @@ gridworld_maze_MDP <- function(dim,
 }
 
 #' @rdname gridworld
-#' @param model,x a solved gridworld MDP.
+#' @param model,x a gridworld MDP. Functions that show values or actions need
+#'   a solved model.
 #' @param s a state label.
 #' @param rc a vector of length two with the row and column coordinate of a
 #'   state in the gridworld matrix.
@@ -389,6 +393,66 @@ gridworld_matrix <- function(model,
 }
 
 #' @rdname gridworld
+#' @param col colors for reachable cells and for walls (unreachable states) in
+#'   `gridworld_plot()`.
+#' @export
+gridworld_plot <-
+  function(model,
+           states = FALSE,
+           labels = TRUE,
+           main = NULL,
+           col = c("white", "gray70"),
+           cex = 1,
+           offset = .5,
+           lines = TRUE,
+           ...) {
+    if (is.null(main))
+      main <- paste("Gridworld:", model$name)
+    
+    S <- gridworld_matrix(model, what = "states")
+    wall <- is.na(S)
+    
+    nrows <- nrow(S)
+    ncols <- ncol(S)
+    
+    image(
+      t(wall)[, rev(seq_len(nrows)), drop = FALSE] * 1,
+      main = main,
+      axes = FALSE,
+      col = col,
+      zlim = c(0, 1),
+      ...
+    )
+    
+    if (lines) {
+      box()
+      frac <- 1 / ((nrows - 1L) * 2)
+      abline(h = (((1:nrows) * 2L) - 1L) * frac)
+      frac <- 1 / ((ncols - 1L) * 2)
+      abline(v = (((1:ncols) * 2L) - 1L) * frac)
+    }
+    
+    g <- expand.grid(y = (nrows - 1L):0 / (nrows - 1L),
+                     x = 0:(ncols - 1L) / (ncols - 1L))
+    
+    if (nrows < 2)
+      g$y <- 0
+    if (ncols < 2)
+      g$x <- 0
+    
+    g$state <- as.vector(S)
+    g$labels <- as.vector(gridworld_matrix(model, what = "labels"))
+    
+    if (states)
+      text(g$x, g$y, g$state, pos = 3, offset = offset, cex = .5 * cex)
+    
+    if (labels)
+      text(g$x, g$y, g$labels, pos = 1, offset = offset, cex = .5 * cex)
+    
+    invisible(NULL)
+  }
+
+#' @rdname gridworld
 #' @param epoch epoch for unconverged finite-horizon solutions.
 #' @param actions how to show actions. Options are: 
 #'  simple `"character"`, `"unicode"` arrows (needs to be supported by the used font), 
@@ -411,6 +475,7 @@ gridworld_plot_policy <-
            labels = TRUE,
            absorbing_state_action = FALSE,
            main = NULL,
+           zlim = NULL,
            cex = 1,
            offset = .5,
            lines = TRUE,
@@ -426,7 +491,14 @@ gridworld_plot_policy <-
     #if (!absorbing_state_action)
     #  U[gridworld_matrix(model, what = "absorbing")] <- NA
     
-    image(t(U)[, rev(seq_len(nrow(U))), drop = FALSE], main = main, axes = FALSE, ...)
+    # clamp values to zlim. image() leaves cells outside zlim blank.
+    if (!is.null(zlim))
+      U <- pmin(pmax(U, zlim[1]), zlim[2])
+    else
+      zlim <- range(U, na.rm = TRUE, finite = TRUE)
+    
+    image(t(U)[, rev(seq_len(nrow(U))), drop = FALSE], main = main, axes = FALSE,
+          zlim = zlim, ...)
     
     nrows <- model$info$gridworld_dim[1]
     ncols <- model$info$gridworld_dim[2]
@@ -562,7 +634,9 @@ gridworld_plot_transition_graph <-
 #' @rdname gridworld
 #' @param n number of iterations to animate.
 #' @param method an MDP solution method for [solve_MDP()].
-#' @param zlim limits for visualizing the state value.
+#' @param zlim numeric vector of length two; limits of the color scale used to
+#'   visualize the state values. Values outside the limits are clamped to the
+#'   limits (instead of being drawn blank). Defaults to the range of the values.
 #' @export
 gridworld_animate <- function(x,
                               method,
