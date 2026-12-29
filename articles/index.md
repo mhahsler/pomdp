@@ -1,9 +1,12 @@
 # Articles
 
-### Getting started
+### Introduction
 
 - [Getting Started with
   pomdp](https://michael.hahsler.net/pomdp/articles/pomdp.md):
+
+### Markov decision processes
+
 - [Solving Markov Decision Processes with
   pomdp](https://michael.hahsler.net/pomdp/articles/MDP.md):
 

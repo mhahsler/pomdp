@@ -235,7 +235,7 @@ sim <- simulate_POMDP(sol, n = 100, verbose = TRUE)
 #> - starting belief: 0.5 0.5
 #> 
 #>    user  system elapsed 
-#>   0.004   0.002   0.005 
+#>   0.008   0.000   0.008 
 sim
 #> $avg_reward
 #> [1] 2.81
@@ -318,7 +318,7 @@ sim <- simulate_POMDP(Tiger, return_beliefs = TRUE, verbose = TRUE)
 #> - starting belief: 0.5 0.5
 #> 
 #>    user  system elapsed 
-#>   0.270   0.023   0.293 
+#>   0.406   0.024   0.430 
 sim$avg_reward
 #> [1] -120.6051
 

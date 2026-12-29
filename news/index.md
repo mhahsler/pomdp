@@ -2,6 +2,8 @@
 
 ## pomdp 1.2.8 (2026-12-28)
 
+CRAN release: 2026-12-29
+
 - src: Force symbols
 - New function
   [`gridworld_plot()`](https://michael.hahsler.net/pomdp/reference/gridworld.md)
