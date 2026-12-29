@@ -64,7 +64,9 @@ reference:
   - round_stochastic
 
 articles:
-- title: Getting started
-  contents: [pomdp, MDP]
+- title: Introduction
+  contents: [pomdp]
+- title: Markov decision processes
+  contents: [MDP]
 - title: Gridworlds
   contents: [gridworlds, pomdp_maze, articles/gridworld_solvers]
