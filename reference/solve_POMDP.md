@@ -557,7 +557,7 @@ sol$solution
 #> history_length = 0
 #> prune_epsilon = 0.000000
 #> save_all = true
-#> o = /tmp/RtmpIISe4s/pomdp_1c6477d7a77a-0
+#> o = /tmp/Rtmp9W7aVI/pomdp_1a423ec88989-0
 #> fg_save = true
 #> enum_purge = normal_prune
 #> fg_type = initial
@@ -569,7 +569,7 @@ sol$solution
 #> dom_check = false
 #> stop_delta = 0.000000
 #> q_purge = normal_prune
-#> pomdp = /tmp/RtmpIISe4s/pomdp_1c6477d7a77a.POMDP
+#> pomdp = /tmp/Rtmp9W7aVI/pomdp_1a423ec88989.POMDP
 #> mcgs_num_traj = 1000
 #> stop_criteria = weak
 #> method = grid
@@ -600,7 +600,7 @@ sol$solution
 #> [Finite Grid Method:]
 #>     [Creating grid ... done.]
 #>     [Grid has 25 points.]
-#>     Grid saved to /tmp/RtmpIISe4s/pomdp_1c6477d7a77a-0.belief.
+#>     Grid saved to /tmp/Rtmp9W7aVI/pomdp_1a423ec88989-0.belief.
 #> The initial policy being used:
 #> Alpha List: Length=1
 #> <id=0: a=0> 
@@ -697,8 +697,8 @@ sol$solution
 #> Epoch: 90...5 vectors (delta=0.00e+00)
 #> ++++++++++++++++++++++++++++++++++++++++
 #> Solution found.  See file:
-#>  /tmp/RtmpIISe4s/pomdp_1c6477d7a77a-0.alpha
-#>  /tmp/RtmpIISe4s/pomdp_1c6477d7a77a-0.pg
+#>  /tmp/Rtmp9W7aVI/pomdp_1a423ec88989-0.alpha
+#>  /tmp/Rtmp9W7aVI/pomdp_1a423ec88989-0.pg
 #> ++++++++++++++++++++++++++++++++++++++++
 #> 
 #> 

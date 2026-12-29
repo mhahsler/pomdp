@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mhahsler/pomdp/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/mhahsler/pomdp/blob/pomdp_1.2.8/inst/CITATION)
 
 Hahsler M (2026). *pomdp: Infrastructure for Partially Observable Markov
 Decision Processes (POMDP)*. R package version 1.2.8,

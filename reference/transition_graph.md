@@ -116,9 +116,9 @@ data("Tiger")
 
 g <- transition_graph(Tiger)
 g
-#> IGRAPH 1b881e8 DN-- 2 4 -- 
+#> IGRAPH 782b33e DN-- 2 4 -- 
 #> + attr: name (v/c), color (v/c), label (e/c)
-#> + edges from 1b881e8 (vertex names):
+#> + edges from 782b33e (vertex names):
 #> [1] tiger-left ->tiger-left  tiger-left ->tiger-right tiger-right->tiger-left 
 #> [4] tiger-right->tiger-right
 

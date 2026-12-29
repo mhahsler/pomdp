@@ -66,7 +66,7 @@
 Hahsler</h4>
             
       
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/pomdp/blob/master/vignettes/pomdp_maze.Rmd" class="external-link"><code>vignettes/pomdp_maze.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/pomdp/blob/pomdp_1.2.8/vignettes/pomdp_maze.Rmd" class="external-link"><code>vignettes/pomdp_maze.Rmd</code></a></small>
       <div class="d-none name"><code>pomdp_maze.Rmd</code></div>
     </div>
 
@@ -376,8 +376,8 @@ the same seed for both methods.</p>
 <span>  simulated_reward <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu">sim_reward</span><span class="op">(</span><span class="va">sol_grid</span><span class="op">)</span>, <span class="fu">sim_reward</span><span class="op">(</span><span class="va">sol_ip</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method seconds alpha_vectors expected_reward simulated_reward</span></span>
-<span><span class="co">#&gt; 1     grid   0.495             5       0.5332253        0.5357717</span></span>
-<span><span class="co">#&gt; 2 incprune   0.116             8       0.5332254        0.5357717</span></span></code></pre></div>
+<span><span class="co">#&gt; 1     grid   0.383             5       0.5332253        0.5357717</span></span>
+<span><span class="co">#&gt; 2 incprune   0.084             8       0.5332254        0.5357717</span></span></code></pre></div>
 <p>Incremental pruning keeps more alpha vectors because it does not skip
 any that are optimal for some belief. Its policy graph is therefore
 larger. It basically keeps track of the actual state.</p>

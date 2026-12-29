@@ -40,7 +40,7 @@ The graph is represented as an igraph object."><meta property="og:image" content
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>POMDP Policy Graphs</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mhahsler/pomdp/blob/master/R/policy_graph.R" class="external-link"><code>R/policy_graph.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mhahsler/pomdp/blob/pomdp_1.2.8/R/policy_graph.R" class="external-link"><code>R/policy_graph.R</code></a></small>
       <div class="d-none name"><code>policy_graph.Rd</code></div>
     </div>
 
@@ -152,10 +152,10 @@ These options are disabled by default for <code>policy_graph()</code>.</p>
 <span class="r-out co"><span class="r-pr">#&gt;</span>     ‘start’, ‘info’, ‘solution’</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">policy_graph</span><span class="op">(</span><span class="va">sol</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> IGRAPH ea16ee3 D--- 5 10 -- </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> IGRAPH 08831e7 D--- 5 10 -- </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> + attr: label (v/c), id (v/n), action (v/c), size (v/n), label (e/c),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> | observation (e/c), arrow.size (e/n)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> + edges from ea16ee3:</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> + edges from 08831e7:</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1-&gt;3 2-&gt;3 3-&gt;4 4-&gt;5 5-&gt;3 1-&gt;3 2-&gt;1 3-&gt;2 4-&gt;3 5-&gt;3</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co">## visualization</span></span></span>
@@ -166,10 +166,10 @@ These options are disabled by default for <code>policy_graph()</code>.</p>
 <span class="r-in"><span><span class="va">sol</span> <span class="op">&lt;-</span> <span class="fu"><a href="solve_POMDP.html">solve_POMDP</a></span><span class="op">(</span>model <span class="op">=</span> <span class="va">Tiger</span>, horizon <span class="op">=</span> <span class="fl">4</span>, method <span class="op">=</span> <span class="st">"incprune"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="fu">policy_graph</span><span class="op">(</span><span class="va">sol</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> IGRAPH df80cc5 DN-- 26 46 -- </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> IGRAPH 702a2d4 DN-- 26 46 -- </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> + attr: layout (g/n), name (v/c), id (v/c), epoch (v/n), action (v/c),</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> | size (v/n), label (e/c), observation (e/c), arrow.size (e/n)</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> + edges from df80cc5 (vertex names):</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> + edges from 702a2d4 (vertex names):</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [1] 1-1\nopen-left -&gt;2-5\nlisten     1-2\nlisten    -&gt;2-5\nlisten    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [3] 1-3\nlisten    -&gt;2-5\nlisten     1-4\nlisten    -&gt;2-6\nlisten    </span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>  [5] 1-5\nlisten    -&gt;2-7\nlisten     1-6\nlisten    -&gt;2-7\nlisten    </span>
